@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module Académique : Architecture Matérielle Fondamentale de l'Ordinateur</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>mermaid.initialize({startOnLoad:false, theme:'neutral', securityLevel:'loose', flowchart:{htmlLabels:true}});</script>
+  <style>
+    :root{
+      --bg:#071018;
+      --bg2:#0c1722;
+      --panel:#12212b;
+      --panel2:#162934;
+      --line:rgba(121,221,210,.18);
+      --line-strong:rgba(121,221,210,.42);
+      --text:#eef7fa;
+      --muted:#a7bec6;
+      --accent:#72dfd2;
+      --accent2:#f4cb7e;
+      --shadow:0 28px 70px rgba(0,0,0,.34);
+      --radius-xl:30px;
+      --radius-lg:22px;
+      --radius-md:16px;
+      --color-primary:#eef7fa;
+      --color-secondary:#d8e8ee;
+      --color-accent:#72dfd2;
+      --color-law:#ff8c8c;
+      --color-illusion:#f4cb7e;
+      --color-background:#071018;
+      --color-surface:#12212b;
+      --color-border:rgba(121,221,210,.24);
+      --font-heading:"Aptos","Segoe UI","Trebuchet MS",sans-serif;
+      --font-body:"Aptos","Segoe UI","Trebuchet MS",sans-serif;
+    }
+
+    *{box-sizing:border-box}
+    html,body{
+      margin:0;
+      padding:0;
+      color:var(--text);
+      font-family:var(--font-body);
+      background:
+        radial-gradient(circle at top left, rgba(114,223,210,.14), transparent 26%),
+        radial-gradient(circle at top right, rgba(244,203,126,.10), transparent 24%),
+        linear-gradient(155deg,#051019 0%,#091521 46%,#061019 100%);
+      scroll-behavior:smooth;
+    }
+
+    a{color:var(--accent);text-decoration:none}
+
+    .page{
+      width:min(1560px,calc(100vw - 28px));
+      margin:14px auto 24px;
+      display:grid;
+      gap:18px;
+    }
+
+    .hero,.panel{
+      position:relative;
+      overflow:hidden;
+      border:1px solid var(--line);
+      border-radius:var(--radius-xl);
+      background:linear-gradient(180deg,rgba(18,33,43,.95),rgba(12,24,33,.96));
+      box-shadow:var(--shadow);
+    }
+
+    .hero{padding:34px 34px 28px;min-height:260px}
+
+    .hero::before,
+    .panel::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      background:
+        linear-gradient(120deg, rgba(114,223,210,.10), transparent 38%),
+        linear-gradient(320deg, rgba(244,203,126,.08), transparent 36%);
+    }
+
+    .eyebrow{
+      margin:0 0 14px;
+      color:var(--accent);
+      font-size:13px;
+      font-weight:800;
+      letter-spacing:.24em;
+      text-transform:uppercase;
+    }
+
+    h1{
+      margin:0;
+      max-width:1080px;
+      font-size:clamp(36px,5vw,68px);
+      line-height:1;
+      letter-spacing:-.04em;
+    }
+
+    .hero-copy{
+      margin:18px 0 0;
+      max-width:1080px;
+      font-size:21px;
+      line-height:1.7;
+      color:var(--muted);
+    }
+
+    .hero-grid{
+      margin-top:22px;
+      display:grid;
+      gap:14px;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+    }
+
+    .hero-card{
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:18px 18px 16px;
+      background:rgba(255,255,255,.03);
+      backdrop-filter:blur(10px);
+    }
+
+    .hero-card strong{display:block;font-size:18px;line-height:1.2;margin-bottom:6px}
+    .hero-card span{color:var(--muted);font-size:14px}
+
+    .layout{
+      display:grid;
+      gap:18px;
+      grid-template-columns:320px minmax(0,1fr);
+      align-items:start;
+    }
+
+    .sidebar{position:sticky;top:14px;display:grid;gap:18px}
+    .panel{padding:22px}
+    .main{display:grid;gap:18px}
+    .side-title{margin:0 0 14px;font-size:20px;letter-spacing:-.03em}
+    .note{margin:0;color:var(--muted);font-size:14px;line-height:1.8}
+
+    .nav a{
+      display:block;
+      margin-bottom:12px;
+      padding:15px 16px;
+      border-radius:18px;
+      border:1px solid var(--line);
+      color:var(--text);
+      background:rgba(255,255,255,.02);
+      transition:.22s ease;
+    }
+
+    .nav a:hover,
+    .nav a.active,
+    .nav a.active-section{
+      transform:translateX(4px);
+      border-color:var(--line-strong);
+      background:rgba(114,223,210,.08);
+    }
+
+    .nav ul{
+      list-style:none;
+      padding:0;
+      margin:0;
+    }
+
+    .nav ul ul{
+      margin:0 0 12px 14px !important;
+      padding-left:10px;
+      border-left:1px solid var(--line);
+    }
+
+    .nav ul ul a{
+      padding:10px 12px;
+      border-radius:14px;
+      font-size:14px;
+    }
+
+    .module-section{
+      position:relative;
+      overflow:hidden;
+      border:1px solid var(--line);
+      border-radius:var(--radius-xl);
+      background:linear-gradient(180deg,rgba(18,33,43,.95),rgba(12,24,33,.96));
+      box-shadow:var(--shadow);
+      padding:28px;
+      margin:0;
+      scroll-margin-top:20px;
+    }
+
+    .module-section::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      background:
+        linear-gradient(120deg, rgba(114,223,210,.08), transparent 38%),
+        linear-gradient(320deg, rgba(244,203,126,.06), transparent 36%);
+    }
+
+    .module-section > *{position:relative;z-index:1}
+
+    .section-header{
+      margin-bottom:1.6rem;
+      padding-bottom:1rem;
+      border-bottom:1px solid var(--line);
+    }
+
+    .section-header h2{
+      margin:0;
+      font-family:var(--font-heading);
+      font-size:34px;
+      letter-spacing:-.04em;
+      color:var(--text);
+    }
+
+    .section-tag{
+      display:inline-block;
+      background:linear-gradient(135deg,var(--accent),#8ff4e8);
+      color:#07212a;
+      font-size:.78rem;
+      font-weight:800;
+      padding:.35rem .85rem;
+      border-radius:999px;
+      margin-bottom:1rem;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+    }
+
+    h3,h4{
+      font-family:var(--font-heading);
+      color:var(--text);
+      letter-spacing:-.03em;
+    }
+
+    h3{font-size:1.55rem;margin-top:2rem;margin-bottom:1rem}
+    h4{font-size:1.1rem;margin-top:1.4rem;margin-bottom:.8rem}
+
+    p,ul,ol{margin-bottom:1.2rem}
+    ul,ol{padding-left:1.4rem}
+    li{margin-bottom:.5rem}
+    p,li,td,th{color:var(--text);line-height:1.8}
+
+    .analogy-box,.law-box,.illusion-box,.equation-box{
+      border-left:4px solid var(--accent);
+      padding:1.5rem;
+      margin:2rem 0;
+      border-radius:0 10px 10px 0;
+      background:rgba(114,223,210,.06);
+    }
+
+    .law-box{border-left-color:#ff8c8c;background:rgba(197,48,48,.10)}
+    .illusion-box{border-left-color:var(--accent2);background:rgba(244,203,126,.10)}
+    .equation-box{
+      text-align:center;
+      font-size:1.1rem;
+      border:1px dashed var(--line);
+      border-left-width:1px;
+      border-radius:18px;
+    }
+
+    .concept-key{
+      color:var(--accent);
+      font-weight:700;
+    }
+
+    .mermaid-diagram{
+      margin:2rem 0;
+      padding:1rem;
+      background:#ffffff;
+      border:1px solid var(--line);
+      border-radius:18px;
+      overflow-x:auto;
+      text-align:center;
+    }
+
+    .mermaid-toolbar{
+      display:flex;
+      justify-content:flex-end;
+      gap:8px;
+      margin-bottom:10px;
+    }
+
+    .mermaid-btn{
+      border:1px solid var(--line);
+      background:rgba(18,33,43,.9);
+      color:var(--text);
+      border-radius:10px;
+      padding:6px 10px;
+      font:inherit;
+      cursor:pointer;
+    }
+
+    .mermaid-btn:hover{
+      border-color:var(--line-strong);
+      background:rgba(114,223,210,.12);
+    }
+
+    .mermaid-stage{
+      transform-origin:top center;
+      transition:transform .18s ease;
+    }
+
+    .cognitive-objectives{
+      background:linear-gradient(135deg,#1a365d 0%,#2c5282 100%);
+      padding:2rem;
+      border-radius:18px;
+      margin:2rem 0;
+      border:1px solid rgba(255,255,255,.16);
+    }
+
+    .cognitive-objectives,
+    .cognitive-objectives p,
+    .cognitive-objectives li,
+    .cognitive-objectives h3{
+      color:#fff;
+    }
+
+    iframe,canvas,img,svg{max-width:100%}
+
+    pre{
+      overflow:auto;
+      padding:18px;
+      border-radius:18px;
+      border:1px solid var(--line);
+      background:rgba(0,0,0,.24);
+      color:var(--text);
+      white-space:pre-wrap;
+      word-break:break-word;
+    }
+
+    code{
+      color:#d9fff8;
+      word-break:break-word;
+    }
+
+    table{
+      width:100%;
+      display:block;
+      overflow:auto;
+      border-collapse:collapse;
+    }
+
+    .page-footer{
+      text-align:center;
+      padding:24px;
+      font-size:18px;
+      line-height:1.8;
+      color:var(--muted);
+    }
+
+    .page-footer p{margin:.4rem 0;color:var(--muted)}
+
+    .hamburger{
+      display:none;
+      flex-direction:column;
+      gap:4px;
+      cursor:pointer;
+    }
+
+    .hamburger span{
+      width:25px;
+      height:3px;
+      border-radius:2px;
+      background:var(--text);
+    }
+
+    @media (max-width: 1200px){
+      .layout{grid-template-columns:1fr}
+      .sidebar{position:relative;top:auto}
+      .hero-grid{grid-template-columns:1fr 1fr}
+    }
+
+    @media (max-width: 860px){
+      .hero{padding:24px 20px}
+      .panel,.module-section{padding:18px}
+      .page{width:min(100vw - 14px,1560px)}
+      .hero-grid{grid-template-columns:1fr}
+      h1{font-size:42px}
+      .section-header h2{font-size:28px}
+      .hamburger{display:flex}
+      .sidebar[data-collapsed="true"] .nav{display:none}
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <section class="hero">
+    <p class="eyebrow">Module Académique — Niveau Licence/Master</p>
+    <h1>📘 Architecture Matérielle Fondamentale de l'Ordinateur</h1>
+    <p class="hero-copy">Reconstruction académique exhaustive à partir d'un corpus documentaire — Maîtrise des composants, bus, mémoires et périphériques pour un diagnostic et une optimisation experts.</p>
+    <div class="hero-grid">
+      <div class="hero-card"><strong>Analogie</strong><span>La Métropole Industrielle : modèle systémique</span></div>
+      <div class="hero-card"><strong>Architecture</strong><span>CPU, RAM, ROM, cache, disques, bus</span></div>
+      <div class="hero-card"><strong>Périphériques</strong><span>Entrée, sortie, communication, stockage</span></div>
+      <div class="hero-card"><strong>Maîtrise</strong><span>Diagnostic, upgrade, calculs de capacité/débit</span></div>
+    </div>
+  </section>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar-shell" data-collapsed="false">
+      <section class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+          <h2 class="side-title" style="margin:0;">Navigation du Module</h2>
+          <div class="hamburger" id="hamburger-btn">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+        <nav class="nav">
+          <ul class="nav-menu" id="main-menu">
+                <li><a href="#analogie" class="active">🧠 Analogie Maître</a></li>
+                <li><a href="#modele-mental">🧩 Modèle Mental Global</a></li>
+                <li><a href="#architecture">1️⃣ Architecture Conceptuelle</a></li>
+                <li><a href="#mecanismes">2️⃣ Mécanismes Internes</a></li>
+                <li><a href="#composants">3️⃣ Composants, Standards & Outils</a></li>
+                <li><a href="#illusions">4️⃣ Illusions & Pièges</a></li>
+                <li><a href="#raisonnement">5️⃣ Raisonnement Expert</a></li>
+                <li><a href="#synthese">6️⃣ Synthèse Long Terme</a></li>
+                <li><a href="#extension">7️⃣ Extension 500%+</a></li>
+          </ul>
+          <div style="height:12px;"></div>
+          <ul class="sidebar-nav">
+                <li><a href="#analogie" class="active-section">🧠 Analogie Systémique Maître — La Métropole Industrielle</a></li>
+                <li><a href="#modele-mental">🧩 Modèle Mental Global du Système</a></li>
+                <li><a href="#architecture">1️⃣ Architecture Conceptuelle Fondamentale</a></li>
+                <li><a href="#mecanismes">2️⃣ Mécanismes Internes Détaillés</a>
+                    <ul style="margin-left: 1rem; margin-top: 0.5rem; font-size: 0.9rem;">
+                        <li><a href="#mecanisme-cycle">Cycle d'exécution d'une instruction</a></li>
+                        <li><a href="#mecanisme-memoires">Gestion des mémoires (cache, RAM, disque)</a></li>
+                        <li><a href="#mecanisme-bus">Transfert de données sur les bus</a></li>
+                        <li><a href="#mecanisme-disque">Stockage magnétique (disque dur)</a></li>
+                    </ul>
+                </li>
+                <li><a href="#composants">3️⃣ Composants, Standards & Outils (exhaustif)</a></li>
+                <li><a href="#illusions">4️⃣ Illusions Conceptuelles & Pièges Opérationnels</a></li>
+                <li><a href="#raisonnement">5️⃣ Raisonnement de l'Expert Senior</a></li>
+                <li><a href="#synthese">6️⃣ Synthèse Mémorisable Long Terme</a></li>
+                <li><a href="#extension">7️⃣ Extension au-delà du Corpus (500%+)</a></li>
+          </ul>
+        </nav>
+      </section>
+      <section class="panel">
+        <h2 class="side-title">Principe du module</h2>
+        <p class="note">Reconstruction systémique intégrale. Aucune source externe n'est citée. Le contenu est une synthèse académique autonome de niveau licence/master, transformant le corpus en un système conceptuel cohérent, profond et opérationnel sur l'architecture matérielle.</p>
+      </section>
+    </aside>
+
+    <main class="main" id="content">
+
+            <!-- SECTION 0 : ANALOGIE -->
+            <section id="analogie" class="module-section">
+                <div class="section-header">
+                    <span class="section-tag">Fondation Cognitive</span>
+                    <h2>🧠 ANALOGIE SYSTÉMIQUE MAÎTRE — LA MÉTROPOLE INDUSTRIELLE</h2>
+                </div>
+                <p>Imaginez une <strong>métropole industrielle ultra-moderne</strong> (l'ordinateur). Cette ville produit, transforme, stocke et échange des informations (les données) à une vitesse fulgurante. L'<strong>Unité Centrale</strong> est l'équivalent du <strong>complexe industriel et administratif central</strong> de la ville.</p>
+                
+                <div class="analogy-box">
+                    <p><strong>Mapping explicite complet :</strong></p>
+                    <p>🏭 <strong>La centrale électrique de la ville</strong> → Le <strong>bloc d'alimentation</strong> (alimentation stable et continue)</p>
+                    <p>🌬️ <strong>Le système de ventilation et climatisation</strong> → Le <strong>ventilateur</strong> (refroidissement)</p>
+                    <p>🛣️ <strong>Le réseau routier principal, les ponts, les tunnels</strong> → La <strong>carte mère</strong> (circuit imprimé principal)</p>
+                    <p>🏛️ <strong>L'hôtel de ville + la bourse + le centre de calcul</strong> → Le <strong>microprocesseur (CPU)</strong> (cerveau, exécution)</p>
+                    <p>⏰ <strong>L'horloge de la gare centrale qui cadence tous les trains</strong> → L'<strong>horloge système</strong> (synchronisation)</p>
+                    <p>📦 <strong>Les entrepôts de stockage temporaire (quais, zones tampons)</strong> → La <strong>mémoire vive (RAM)</strong> (temporaire, rapide, volatile)</p>
+                    <p>📜 <strong>Les archives municipales permanentes (actes, registres)</strong> → La <strong>mémoire morte (ROM)</strong> (permanente, lecture seule)</p>
+                    <p>📝 <strong>Le bureau du maire avec ses notes personnelles ultra-rapides</strong> → La <strong>mémoire cache</strong> (tampon ultra-rapide)</p>
+                    <p>🏭 <strong>Les grands entrepôts logistiques en périphérie</strong> → Les <strong>mémoires de masse</strong> (disque dur, SSD, CD-ROM)</p>
+                    <p>🚛 <strong>Les camions, trains et avions qui transportent les marchandises</strong> → Les <strong>bus</strong> (systèmes de communication)</p>
+                    <p>🚦 <strong>Le poste central de commandement des flux (trafic, trains)</strong> → Le <strong>chipset</strong> (gestion des échanges)</p>
+                    <p>🏗️ <strong>Les zones d'extension de la ville (nouvelles usines)</strong> → Les <strong>connecteurs d'extension</strong> (PCI, AGP)</p>
+                    <p>🚪 <strong>Les portes de la ville (entrées/sorties des marchandises)</strong> → Les <strong>ports de communication</strong> (série, parallèle, USB)</p>
+                    <p>🌾 <strong>Les immenses silos à grains ou réservoirs</strong> → Le <strong>disque dur</strong> (stockage permanent de masse)</p>
+                    <p>🚲 <strong>Le service de livraison à vélo (petit volume, lent)</strong> → Le <strong>lecteur de disquette</strong> (obsolescent)</p>
+                    <p>📚 <strong>La bibliothèque municipale (consultation seulement)</strong> → Le <strong>lecteur CD-ROM / DVD</strong> (lecture seule)</p>
+                    <p>📄 <strong>L'atelier de reprographie (copie de documents)</strong> → Le <strong>graveur CD/DVD</strong></p>
+                    <p>📀 <strong>Les cassettes de déménagement (transport facile)</strong> → La <strong>clé USB</strong> (stockage amovible)</p>
+                    <p>📞 <strong>Le standard téléphonique + les haut-parleurs de la ville</strong> → Le <strong>modem</strong> (conversion numérique/analogique)</p>
+                    <p>📠 <strong>Le photocopieur géant de la mairie</strong> → Le <strong>scanner</strong> (numérisation)</p>
+                    <p>🖥️ <strong>Les panneaux d'affichage et écrans géants</strong> → L'<strong>écran</strong> (sortie visuelle)</p>
+                    <p>🖨️ <strong>L'imprimerie municipale</strong> → L'<strong>imprimante</strong> (sortie papier)</p>
+                    <p>⌨️ <strong>Le pupitre de contrôle avec boutons et leviers</strong> → Le <strong>clavier</strong> (entrée texte)</p>
+                    <p>🔦 <strong>Le pointeur laser du présentateur</strong> → La <strong>souris</strong> (pointage/sélection)</p>
+                </div>
+
+                <p><strong>Interaction clé :</strong> Le <strong>maire (CPU)</strong> ne peut pas tout savoir ni tout stocker. Il travaille avec des notes rapides (cache). Quand il a besoin d'un dossier, il l'envoie chercher par un coursier (bus) depuis les archives (RAM). Si le dossier n'est pas aux archives, il faut aller le chercher dans les entrepôts lointains (disque dur). Le chipset est le <strong>directeur du trafic</strong> qui organise tous ces échanges sans embouteillage.</p>
+
+                <p><strong>Panne analogique → Panne réelle :</strong><br>
+                - Coupure de courant à la centrale → Plus d'alimentation → ordinateur éteint.<br>
+                - Embouteillage sur le périphérique → Goulot d'étranglement sur le bus.<br>
+                - Incendie aux archives → Perte des données (disque dur HS).<br>
+                - Bureau du maire trop petit → Cache trop petit → ralentissement.<br>
+                - Quais de déchargement saturés → RAM saturée → swap sur disque (lent).</p>
+            </section>
+
+            <!-- SECTION 0bis : MODÈLE MENTAL -->
+            <section id="modele-mental" class="module-section">
+                <div class="section-header">
+                    <span class="section-tag">Schéma Directeur</span>
+                    <h2>🧩 MODÈLE MENTAL GLOBAL DU SYSTÈME</h2>
+                </div>
+                <p>L'ordinateur est un <strong>système hiérarchique de traitement et de stockage</strong> où chaque composant a un rôle précis dans un équilibre entre <strong>rapidité</strong>, <strong>capacité</strong> et <strong>persistance</strong>. La loi fondamentale : <strong>plus on s'éloigne du CPU, plus le stockage est grand, mais plus il est lent et permanent.</strong></p>
+                
+                <h3>Hiérarchie des mémoires (du plus rapide au plus lent, du plus petit au plus grand)</h3>
+                <ol>
+                    <li><strong>Registres du CPU</strong> : quelques centaines d'octets, 1 cycle.</li>
+                    <li><strong>Cache interne (L1)</strong> : quelques dizaines de Ko, 2-3 cycles.</li>
+                    <li><strong>Cache externe (L2/L3)</strong> : quelques Mo, 10-20 cycles.</li>
+                    <li><strong>Mémoire vive (RAM)</strong> : quelques Go, 50-100 cycles.</li>
+                    <li><strong>Cache disque (matérielle ou logicielle)</strong> : tampon.</li>
+                    <li><strong>Mémoire de masse (disque dur, SSD)</strong> : centaines de Go à To, millions de cycles.</li>
+                </ol>
+
+                <h3>Flot typique d'une donnée</h3>
+                <p>Périphérique d'entrée (clavier) → Port (USB) → Bus → RAM → Cache → Registre CPU → Traitement → Résultat → RAM → Bus → Périphérique de sortie (écran/imprimante).</p>
+
+                <h3>Points de goulot d'étranglement</h3>
+                <ul>
+                    <li><strong>Bus saturé</strong> : trop de composants veulent communiquer en même temps.</li>
+                    <li><strong>RAM insuffisante</strong> : le système doit utiliser le disque dur comme mémoire (swap) → très lent.</li>
+                    <li><strong>Cache mal dimensionné</strong> : le CPU attend les données de la RAM (pénalité).</li>
+                    <li><strong>Disque dur fragmenté</strong> : les têtes de lecture/écriture se déplacent beaucoup.</li>
+                </ul>
+
+                <div class="mermaid-diagram">
+                    <div class="mermaid">
+graph TD
+    A[CPU - Cerveau] --> B[Cache interne L1]
+    B --> C[Cache externe L2/L3]
+    C --> D[RAM - Mémoire vive]
+    D --> E[Cache disque]
+    E --> F[Disque dur - Stockage permanent]
+    
+    G[Périphériques d'entrée] --> H[Ports USB/série/parallèle]
+    H --> I[Bus]
+    I --> D
+    
+    J[Chipset] --> I
+    J --> A
+    J --> D
+    
+    K[Périphériques de sortie] --> H
+    
+    style A fill:#ff8c8c
+    style D fill:#f4cb7e
+    style F fill:#72dfd2
+    style J fill:#a7bec6
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 1 : ARCHITECTURE CONCEPTUELLE -->
+            <section id="architecture" class="module-section">
+                <div class="section-header">
+                    <span class="section-tag">Fondamentaux</span>
+                    <h2>1️⃣ ARCHITECTURE CONCEPTUELLE FONDAMENTALE</h2>
+                </div>
+                
+                <h3>Rôle du domaine dans l'écosystème informatique</h3>
+                <p>L'architecture matérielle est le <strong>socle physique</strong> sur lequel repose tout système informatique. Sans une compréhension fine des composants (CPU, mémoire, bus, stockage, périphériques), il est impossible de diagnostiquer des pannes, d'optimiser les performances, ou de faire des choix d'achat éclairés.</p>
+                <p><strong>Pourquoi un informaticien doit maîtriser cela ?</strong></p>
+                <ul>
+                    <li><strong>Diagnostic</strong> : un ordinateur lent peut venir d'un CPU surchauffé, d'une RAM saturée, d'un bus PCI saturé, ou d'un disque dur fragmenté.</li>
+                    <li><strong>Configuration</strong> : ajouter de la RAM, changer de disque dur, brancher un périphérique sur le bon port.</li>
+                    <li><strong>Achat</strong> : comparer des fréquences CPU, des tailles de cache, des vitesses de bus.</li>
+                    <li><strong>Sécurité</strong> : comprendre que la RAM est volatile (données perdues à l'extinction) alors que le disque dur conserve les données.</li>
+                </ul>
+
+                <h3>Positionnement dans les modèles de référence</h3>
+                <ul>
+                    <li><strong>Couche 0 (matériel)</strong> : CPU, RAM, disque, carte mère, alimentation</li>
+                    <li><strong>Firmware</strong> : BIOS / UEFI (stocké en ROM)</li>
+                    <li><strong>Système d'exploitation</strong> : noyau, pilotes</li>
+                    <li><strong>Applications</strong> : logiciels utilisateur</li>
+                </ul>
+
+                <h3>Frontières et interfaces</h3>
+                <ul>
+                    <li><strong>Interne</strong> : communication entre CPU, RAM, disque via les bus.</li>
+                    <li><strong>Externe</strong> : communication avec le monde extérieur via les ports (série, parallèle, USB, réseau).</li>
+                    <li><strong>Utilisateur</strong> : interaction via clavier, souris, écran.</li>
+                </ul>
+
+                <h3>Principes philosophiques directeurs</h3>
+                <ul>
+                    <li><strong>Hiérarchie de la mémoire</strong> : plus rapide = plus petit = plus cher = plus proche du CPU.</li>
+                    <li><strong>Volatilité vs persistance</strong> : la RAM perd les données à l'extinction ; le disque dur les conserve.</li>
+                    <li><strong>Séparation des bus</strong> : bus de données, bus d'adresses, bus de commande → spécialisation pour la performance.</li>
+                    <li><strong>Standardisation</strong> : les connecteurs (PCI, USB, SATA) permettent l'interchangeabilité des composants.</li>
+                    <li><strong>Redondance et refroidissement</strong> : la chaleur est l'ennemi n°1. Ventilation obligatoire.</li>
+                </ul>
+            </section>
+
+            <!-- SECTION 2 : MÉCANISMES INTERNES -->
+            <section id="mecanismes" class="module-section">
+                <div class="section-header">
+                    <span class="section-tag">Machinerie Interne</span>
+                    <h2>2️⃣ MÉCANISMES INTERNES DÉTAILLÉS — LA MACHINERIE</h2>
+                </div>
+
+                <h3 id="mecanisme-cycle">A. Le cycle d'exécution d'une instruction (CPU)</h3>
+                <p><strong>Fonctionnement nominal</strong> (cycle "Fetch - Decode - Execute - Writeback") :</p>
+                <ol>
+                    <li><strong>Fetch (recherche)</strong> : Le compteur ordinal (registre du CPU) contient l'adresse de la prochaine instruction en mémoire. Le CPU envoie cette adresse sur le bus d'adresses. La RAM renvoie l'instruction sur le bus de données. L'instruction est stockée dans le registre d'instruction.</li>
+                    <li><strong>Decode (décodage)</strong> : Le décodeur d'instructions traduit le code binaire de l'instruction en signaux de commande compréhensibles par le séquenceur.</li>
+                    <li><strong>Execute (exécution)</strong> : Le séquenceur, cadencé par l'horloge, envoie les signaux aux différentes unités (UAL, registres, bus). L'UAL (Unité Arithmétique et Logique) effectue l'opération (addition, comparaison, etc.).</li>
+                    <li><strong>Writeback (réécriture)</strong> : Le résultat est écrit dans un registre ou renvoyé en RAM.</li>
+                </ol>
+                <p><strong>Conditions de validité :</strong> L'horloge doit fournir un signal stable et continu. La mémoire doit être accessible (pas de page fault). Les bus ne doivent pas être saturés.</p>
+                <p><strong>Limites et cas frontières :</strong> Pipeline, cache miss.</p>
+
+                <div class="mermaid-diagram">
+                    <div class="mermaid">
+graph LR
+    A[Compteur ordinal] -->|Adresse| B[Bus adresses]
+    B --> C[RAM]
+    C -->|Instruction| D[Registre instruction]
+    D --> E[Décodeur]
+    E -->|Signaux| F[Séquenceur]
+    F -->|Horloge| G[Exécution UAL]
+    G --> H[Registre résultat]
+    H -->|Écriture| C
+                    </div>
+                </div>
+
+                <h3 id="mecanisme-memoires">B. Gestion des mémoires (cache, RAM, disque)</h3>
+                <p><strong>Fonctionnement nominal :</strong></p>
+                <ol>
+                    <li>Le CPU demande une donnée à l'adresse X.</li>
+                    <li><strong>Cache interne (L1)</strong> : vérifie si la donnée est présente. Si oui → <strong>cache hit</strong> → donnée fournie en 2-3 cycles.</li>
+                    <li>Si <strong>cache miss</strong> : le CPU interroge le <strong>cache externe (L2/L3)</strong>. Si hit → donnée fournie en 10-20 cycles, et la donnée est copiée dans L1.</li>
+                    <li>Si encore miss : le CPU interroge la <strong>RAM</strong>. Si hit → donnée fournie en 50-100 cycles, et copiée dans L2 puis L1.</li>
+                    <li>Si <strong>page fault</strong> : la donnée n'est pas en RAM, elle est sur le disque dur (swap). Le CPU est bloqué pendant des millions de cycles.</li>
+                </ol>
+                <p><strong>Cache disque :</strong> matérielle (sur le contrôleur) ou logicielle (partie de la RAM).</p>
+                <p><strong>Principes de localité :</strong> temporelle (donnée réutilisée bientôt) et spatiale (données voisines utilisées bientôt).</p>
+
+                <h3 id="mecanisme-bus">C. Transfert de données sur les bus</h3>
+                <ul>
+                    <li><strong>Bus de données</strong> : bidirectionnel, transporte les données. Largeur (8,16,32,64 bits).</li>
+                    <li><strong>Bus d'adresses</strong> : unidirectionnel (CPU → autres), transporte l'adresse mémoire.</li>
+                    <li><strong>Bus de commande (contrôle)</strong> : transporte les signaux de contrôle (lecture, écriture, interruption, reset).</li>
+                    <li><strong>Arbitrage du bus</strong> : quand plusieurs composants veulent utiliser le bus, un arbitre décide qui passe en priorité.</li>
+                </ul>
+
+                <h3 id="mecanisme-disque">D. Stockage magnétique (disque dur)</h3>
+                <p><strong>Structure physique :</strong></p>
+                <ul>
+                    <li><strong>Plateaux</strong> : disques magnétiques empilés (2 à 5).</li>
+                    <li><strong>Têtes de lecture/écriture</strong> : flottent à quelques nanomètres. Chaque plateau a deux têtes.</li>
+                    <li><strong>Pistes</strong> : cercles concentriques sur chaque face.</li>
+                    <li><strong>Cylindre</strong> : ensemble des pistes de même rayon sur tous les plateaux.</li>
+                    <li><strong>Secteurs</strong> : découpage des pistes (taille standard : 512 octets). Unité élémentaire de stockage.</li>
+                </ul>
+                <p><strong>Temps d'accès</strong> = temps de recherche (positionnement) + temps de latence (attente rotation) + temps de transfert.</p>
+                <p><strong>Calcul de capacité :</strong> Capacité = nombre de têtes × nombre de cylindres × nombre de secteurs × 512 octets.</p>
+            </section>
+
+            <!-- SECTION 3 : COMPOSANTS, STANDARDS, OUTILS (EXHAUSTIF) -->
+            <section id="composants" class="module-section">
+                <div class="section-header">
+                    <span class="section-tag">Exhaustivité Technique</span>
+                    <h2>3️⃣ COMPOSANTS, STANDARDS & OUTILS — L'EXHAUSTIVITÉ TECHNIQUE</h2>
+                </div>
+
+                <h3>Unité centrale</h3>
+                <table>
+                    <thead><tr><th>Composant</th><th>Rôle</th><th>Détails techniques</th></tr></thead>
+                    <tbody>
+                        <tr><td>Bloc d'alimentation</td><td>Fournit du courant stable et continu</td><td>Convertit 220V AC en 12V,5V,3.3V DC. Puissance en Watts.</td></tr>
+                        <tr><td>Ventilateur</td><td>Refroidit les composants chauds</td><td>Flux d'air. Silence = ventilation insuffisante possible.</td></tr>
+                        <tr><td>Carte mère</td><td>Circuit imprimé principal</td><td>Format (ATX, micro-ATX). Connecteurs CPU, RAM, PCI, SATA.</td></tr>
+                        <tr><td>Microprocesseur (CPU)</td><td>Cerveau, exécute les instructions</td><td>Voir tableau évolution Intel.</td></tr>
+                        <tr><td>Horloge système</td><td>Cadence tous les composants</td><td>Fréquence en GHz.</td></tr>
+                        <tr><td>Mémoire vive (RAM)</td><td>Stockage temporaire</td><td>Volatile, capacité en Go, barrettes DIMM/SO-DIMM.</td></tr>
+                        <tr><td>Mémoire morte (ROM)</td><td>Stocke le BIOS/UEFI</td><td>Non volatile, lecture seule (ou reprogrammable).</td></tr>
+                        <tr><td>Mémoire cache</td><td>Tampon ultra-rapide</td><td>Hiérarchie L1, L2, L3. Intégrée au CPU.</td></tr>
+                        <tr><td>Disque dur (HDD/SSD)</td><td>Stockage permanent de masse</td><td>Capacité en Go/To, vitesse en rpm (HDD).</td></tr>
+                        <tr><td>Lecteur CD-ROM/DVD</td><td>Lit les disques optiques</td><td>Vitesse en "X" (1X = 150 Ko/s).</td></tr>
+                        <tr><td>Graveur</td><td>Lit et écrit sur CD/DVD</td><td>CD-R (unique), CD-RW (réinscriptible).</td></tr>
+                        <tr><td>Clé USB</td><td>Stockage amovible</td><td>Hot Plug & Play, connecteur USB.</td></tr>
+                        <tr><td>Carte d'extension</td><td>Ajoute des fonctionnalités</td><td>Graphique, son, réseau. Connecteurs PCI/AGP.</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>Évolution des microprocesseurs Intel</h3>
+                <table>
+                    <thead><tr><th>Date</th><th>Nom</th><th>Fréquence horloge</th><th>Largeur données (opération/bus)</th><th>MIPS</th></tr></thead>
+                    <tbody>
+                        <tr><td>1974</td><td>8080</td><td>2 MHz</td><td>8 bits / 8 bits</td><td>0,64</td></tr>
+                        <tr><td>1982</td><td>80286</td><td>6 MHz</td><td>16 bits / 16 bits</td><td>1</td></tr>
+                        <tr><td>1985</td><td>80386</td><td>16 MHz</td><td>32 bits / 32 bits</td><td>5</td></tr>
+                        <tr><td>1989</td><td>80486</td><td>25 MHz</td><td>32 bits / 32 bits</td><td>20</td></tr>
+                        <tr><td>1993</td><td>Pentium</td><td>60 MHz</td><td>32 bits / 64 bits</td><td>100</td></tr>
+                        <tr><td>1997</td><td>Pentium II</td><td>233 MHz</td><td>32 bits / 64 bits</td><td>300</td></tr>
+                        <tr><td>1999</td><td>Pentium III</td><td>450 MHz</td><td>32 bits / 64 bits</td><td>510</td></tr>
+                        <tr><td>2000</td><td>Pentium 4</td><td>1,5 GHz</td><td>32 bits / 64 bits</td><td>1 700</td></tr>
+                        <tr><td>2004</td><td>Pentium 4</td><td>3,6 GHz</td><td>32 bits / 64 bits</td><td>9 000</td></tr>
+                        <tr><td>2010</td><td>Core 2 Duo</td><td>2,93 GHz</td><td>64 bits / 64 bits</td><td>—</td></tr>
+                        <tr><td>2010+</td><td>Core i3, i5, i7</td><td>variable</td><td>64 bits / 64 bits</td><td>—</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>Types de bus</h3>
+                <table>
+                    <thead><tr><th>Bus</th><th>Largeur</th><th>Fréquence</th><th>Débit max</th><th>Usage</th></tr></thead>
+                    <tbody>
+                        <tr><td>Série</td><td>1 bit</td><td>très faible</td><td>très faible</td><td>Souris, modem (obsolète)</td></tr>
+                        <tr><td>Parallèle</td><td>8 bits</td><td>faible</td><td>faible</td><td>Imprimante, scanner (obsolète)</td></tr>
+                        <tr><td>ISA</td><td>8 ou 16 bits</td><td>8 MHz</td><td>8-16 Mo/s</td><td>Archaïque (disparu)</td></tr>
+                        <tr><td>PCI</td><td>32 ou 64 bits</td><td>33 MHz</td><td>132-264 Mo/s</td><td>Cartes d'extension (remplacé)</td></tr>
+                        <tr><td>AGP</td><td>32 bits</td><td>66 MHz</td><td>500 Mo/s (2X) à 2 Go/s (8X)</td><td>Carte graphique (remplacé)</td></tr>
+                        <tr><td>USB 1.1</td><td>série</td><td>—</td><td>1,5 Mo/s</td><td>Périphériques lents</td></tr>
+                        <tr><td>USB 2.0</td><td>série</td><td>—</td><td>60 Mo/s</td><td>Périphériques standards</td></tr>
+                        <tr><td>PCI Express (x1 à x16)</td><td>série multivoies</td><td>variable</td><td>250 Mo/s à 4 Go/s</td><td>Standard actuel</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>Chipset</h3>
+                <p><strong>Rôle :</strong> circuit électronique (Northbridge/Southbridge) qui gère les échanges entre CPU, RAM, périphériques. Sur CPU modernes, Northbridge intégré au CPU.</p>
+
+                <h3>Ports de communication</h3>
+                <ul>
+                    <li><strong>Série (RS-232)</strong> : bit par bit, lent, DB-9/DB-25, modem/souris (obsolète).</li>
+                    <li><strong>Parallèle (Centronics)</strong> : 8 bits, lent, imprimante (obsolète).</li>
+                    <li><strong>USB</strong> : série haut débit, Hot Plug & Play, USB1 (1,5 Mo/s), USB2 (60 Mo/s).</li>
+                    <li><strong>PS/2</strong> : clavier (violet), souris (vert) (obsolète).</li>
+                </ul>
+
+                <h3>Périphériques d'entrée</h3>
+                <p><strong>Clavier :</strong> zones (pavé numérique, alphanumérique, flèches, fonctions F1-F12). Touches : Entrée (valider), Retour arrière (effacer gauche), Suppr (effacer droite), Inser (mode insertion/remplacement), Origine/Home, Fin/End, Page précédente/suivante, Echap (annuler), Ctrl, Alt, AltGr (@ # | ~), Verr Num, Verr Maj (Caps Lock), Impr écran (copie d'écran), Pause.</p>
+                <p><strong>Souris :</strong> clic gauche (sélectionner, double-clic ouvrir, glisser-déplacer), clic droit (menu contextuel), molette (défilement).</p>
+
+                <h3>Périphériques de sortie</h3>
+                <p><strong>Écran :</strong> taille en pouces (diagonale), résolution en pixels (ex: 640×480, 1024×768, 1920×1080).</p>
+                <p><strong>Imprimante :</strong> vitesse (ppm), résolution (dpi), types : matricielle (aiguilles), jet d'encre, laser.</p>
+
+                <h3>Périphériques d'entrée/sortie</h3>
+                <p><strong>Modem :</strong> modulation (numérique → analogique), démodulation (analogique → numérique). Types : ADSL, WiFi, routeur, 3G/4G/5G.</p>
+                <p><strong>Scanner :</strong> numérisation de documents papier → image numérique.</p>
+
+                <h3>Unités de mesure et calculs</h3>
+                <p><strong>Octet (Byte)</strong> = 8 bits. 1 Ko = 1024 octets, 1 Mo = 1024², 1 Go = 1024³, 1 To = 1024⁴.</p>
+                <p><strong>Calcul de débit :</strong> Débit (bits/s) = taille (bits) / temps (s). Exemple : 4 Mo sur 128 kbits/s → 4×1024×1024×8 / 128000 = 262 s.</p>
+                <p><strong>Calcul capacité disque :</strong> Capacité = têtes × cylindres × secteurs × 512 octets. Exemple disquette 5¼" : 2×40×9×512 = 368640 octets = 360 Ko.</p>
+            </section>
+
+            <!-- SECTION 4 : ILLUSIONS ET PIÈGES -->
+            <section id="illusions" class="module-section">
+                <div class="section-header">
+                    <span class="section-tag">Sagesse Négative</span>
+                    <h2>4️⃣ ILLUSIONS CONCEPTUELLES & PIÈGES OPÉRATIONNELS</h2>
+                </div>
+
+                <div class="illusion-box"><strong>Illusion n°1 : « Plus la fréquence CPU est élevée, plus l'ordinateur est rapide. »</strong><br>Faux hors même architecture. Un Core i5 à 2,5 GHz > Pentium 4 à 3,6 GHz. Comparer via benchmarks (PassMark, Geekbench).</div>
+                <div class="illusion-box"><strong>Illusion n°2 : « La RAM perd les données, le disque dur les conserve. Donc le disque dur est plus fiable. »</strong><br>Faux : les disques durs mécaniques tombent en panne plus souvent que la RAM. La RAM est très fiable mais volatile.</div>
+                <div class="illusion-box"><strong>Illusion n°3 : « Le cache disque logiciel est inutile car le disque est lent. »</strong><br>Faux : la cache logicielle exploite la localité temporelle/spatiale et évite de nombreux accès disque.</div>
+                <div class="illusion-box"><strong>Illusion n°4 : « Le port parallèle est plus rapide que le port série car il envoie 8 bits à la fois. »</strong><br>Faux : à haute fréquence, les bits arrivent décalés (skew). Le série permet une horloge plus rapide. L'USB (série) est bien plus rapide.</div>
+                <div class="illusion-box"><strong>Illusion n°5 : « On peut ajouter de la RAM n'importe comment. »</strong><br>Faux : respecter le type (DDR3/4/5), la fréquence, la capacité max de la carte mère, les canaux.</div>
+
+                <h3>Pièges opérationnels</h3>
+                <ul>
+                    <li>Débrancher l'ordinateur sans sauvegarder → perte des données RAM.</li>
+                    <li>Brancher un périphérique sur le mauvais port (USB 2.0 vs 3.0) → lenteur.</li>
+                    <li>Oublier le ventilateur du CPU → surchauffe → throttling ou destruction.</li>
+                    <li>Confondre octets et bits dans les calculs de débit → facteur 8 d'erreur.</li>
+                </ul>
+            </section>
+
+            <!-- SECTION 5 : RAISONNEMENT EXPERT -->
+            <section id="raisonnement" class="module-section">
+                <div class="section-header">
+                    <span class="section-tag">Pensée Systémique</span>
+                    <h2>5️⃣ RAISONNEMENT DE L'EXPERT SENIOR — PENSÉE SYSTÉMIQUE APPLIQUÉE</h2>
+                </div>
+
+                <h3>Chaîne causale : « Mon ordinateur est très lent. »</h3>
+                <p><strong>Observation :</strong> CPU à 20% seulement, applications lentes.<br>
+                <strong>Hypothèse à réfuter :</strong> Gestionnaire de tâches : RAM >90%, disque =100% → goulot mémoire/disque.<br>
+                <strong>Diagnostic :</strong> RAM insuffisante → swap sur disque → disque saturé → CPU attend (idle).<br>
+                <strong>Solutions :</strong> ajouter de la RAM, remplacer HDD par SSD, défragmenter (HDD).</p>
+
+                <h3>Diagnostic par couches</h3>
+                <ol>
+                    <li>Couche logicielle : trop de programmes ? Virus ?</li>
+                    <li>Couche mémoire : RAM saturée ? Swap actif ?</li>
+                    <li>Couche stockage : disque dur fragmenté ou défaillant ?</li>
+                    <li>Couche bus : goulot d'étranglement ?</li>
+                    <li>Couche CPU : surchauffe ? Throttling ?</li>
+                    <li>Couche alimentation : bloc défaillant ?</li>
+                </ol>
+
+                <h3>Signaux faibles</h3>
+                <ul>
+                    <li>Bruit de cliquetis (disque dur) → têtes mourantes → sauvegarde immédiate.</li>
+                    <li>Ventilateur plein régime en permanence → surchauffe → nettoyer, changer pâte thermique.</li>
+                    <li>Écran bleu erreur mémoire → barrette RAM défectueuse → MemTest86.</li>
+                    <li>Redémarrages aléatoires → alimentation défaillante ou surchauffe.</li>
+                </ul>
+
+                <h3>Décision sous contraintes (upgrade PC ancien, budget 100€)</h3>
+                <p>PC 2012, lent. Priorité : SSD (240 Go, ~40€) → gain énorme (démarrage, ouverture logiciels). Puis RAM (4→8 Go, ~30€). CPU reste.</p>
+
+                <h3>Exercices résolus</h3>
+                <p><strong>Exercice 1 :</strong> Machine de Karim panne OS → récupérer données ? Oui, connecter disque dur en mode Slave sur une autre machine.<br>
+                <strong>Exercice 2 :</strong> Ajouter RAM → acheter barrettes compatibles, insérer dans connecteurs libres.<br>
+                <strong>Exercice 3 :</strong> Touches @ # | ~ → AltGr + 0, AltGr + 3, AltGr + 6, AltGr + 2 (AZERTY).</p>
+            </section>
+
+            <!-- SECTION 6 : SYNTHÈSE LONG TERME -->
+            <section id="synthese" class="module-section">
+                <div class="section-header">
+                    <span class="section-tag">Code Mental</span>
+                    <h2>6️⃣ SYNTHÈSE MÉMORISABLE LONG TERME — LE CODE MENTAL</h2>
+                </div>
+
+                <h3>Lois invariantes</h3>
+                <div class="law-box"><strong>Loi de hiérarchie mémoire :</strong> Plus la mémoire est proche du CPU, plus elle est rapide, petite et chère.</div>
+                <div class="law-box"><strong>Loi de volatilité :</strong> RAM perd les données à l'extinction ; disque dur les conserve.</div>
+                <div class="law-box"><strong>Loi de l'entonnoir :</strong> Le composant le plus lent du système détermine la performance perçue (goulot).</div>
+
+                <h3>Équations mentales</h3>
+                <div class="equation-box">Temps d'accès disque = temps de recherche + latence rotationnelle + temps de transfert</div>
+                <div class="equation-box">Capacité disque = têtes × cylindres × secteurs × 512 octets</div>
+                <div class="equation-box">Upgrade rentable : SSD > RAM > CPU (pour usage bureautique classique)</div>
+
+                <h3>Checklists</h3>
+                <p><strong>Avant d'acheter :</strong> définir usage → CPU (benchmarks) → RAM (8 Go mini) → SSD obligatoire → carte graphique (si jeux).</p>
+                <p><strong>Quand l'ordinateur est lent :</strong> gestionnaire de tâches → RAM >90% et disque >90% → ajouter RAM → disque 100% → SSD → CPU 100% inconnu → virus.</p>
+                <p><strong>Avant de brancher un périphérique :</strong> vérifier port USB (version), Hot Plug & Play.</p>
+
+                <h3>Retour à l'analogie</h3>
+                <div class="analogy-box">Métropole industrielle : le maire (CPU) travaille avec notes rapides (cache). Si pas trouvé, coursier à la bibliothèque (RAM). Si pas à la bibliothèque, entrepôt lointain (disque dur). Chipset = directeur du trafic. Alimentation = centrale électrique. Ventilateur = climatisation.</div>
+
+                <h3>Carte heuristique</h3>
+                <pre>
+ARCHITECTURE MATÉRIELLE
+├─ Unité centrale (alimentation, ventilateur, carte mère, chipset, CPU, RAM, ROM, cache)
+├─ Mémoires de masse (HDD, SSD, CD-ROM, graveur, clé USB)
+├─ Bus (données, adresses, commande, ISA, PCI, AGP, PCIe, USB)
+├─ Ports (série, parallèle, USB, PS/2)
+├─ Périphériques entrée (clavier, souris)
+├─ Périphériques sortie (écran, imprimante)
+└─ Périphériques E/S (modem, scanner)
+                </pre>
+            </section>
+
+            <!-- SECTION 7 : EXTENSION 500%+ -->
+            <section id="extension" class="module-section">
+                <div class="section-header">
+                    <span class="section-tag">Au-delà du Corpus</span>
+                    <h2>7️⃣ EXTENSION AU-DELÀ DU CORPUS — LES 500%+</h2>
+                </div>
+
+                <h3>Concepts adjacents indispensables</h3>
+                <ul>
+                    <li><strong>SSD (Solid State Drive)</strong> : mémoire flash, sans pièces mécaniques, 10-50× plus rapide qu'un HDD.</li>
+                    <li><strong>NVMe</strong> : protocole pour SSD sur PCI Express, débits jusqu'à 7 Go/s.</li>
+                    <li><strong>DDR SDRAM</strong> : transfert sur les deux fronts d'horloge. DDR4/DDR5 actuelles.</li>
+                    <li><strong>UEFI</strong> : successeur du BIOS, démarrage plus rapide, support disques >2 To, Secure Boot.</li>
+                    <li><strong>Hyperthreading/SMT</strong> : un cœur physique exécute deux threads en parallèle.</li>
+                    <li><strong>Turbo Boost / Precision Boost</strong> : augmentation auto de la fréquence CPU.</li>
+                    <li><strong>Thermal throttling</strong> : réduction auto de fréquence pour éviter surchauffe.</li>
+                    <li><strong>Pâte thermique</strong> : à remplacer tous les 3-5 ans.</li>
+                </ul>
+
+                <h3>Approfondissements théoriques</h3>
+                <p><strong>Architecture von Neumann vs Harvard :</strong> mémoire unique vs mémoires séparées instructions/données.</p>
+                <p><strong>Pipeline :</strong> découpage du cycle en étages (20-30). Risque : branchements conditionnels.</p>
+                <p><strong>Prédiction de branchement :</strong> le CPU devine. Si faux, pénalité.</p>
+                <p><strong>Calcul débit binaire :</strong> Débit = largeur bus × fréquence × facteur DDR (2). Ex: 64 bits, 100 MHz, DDR = 1,6 Go/s.</p>
+
+                <h3>Perspective vendor-neutral</h3>
+                <ul>
+                    <li><strong>Intel</strong> : Core i3/i5/i7/i9, performance monocœur, prix plus élevé.</li>
+                    <li><strong>AMD</strong> : Ryzen, meilleur rapport perf/prix, plus de cœurs.</li>
+                    <li><strong>ARM</strong> : faible consommation, Mac M1/M2/M3, compatibilité limitée.</li>
+                </ul>
+
+                <h3>Évolution future</h3>
+                <ul>
+                    <li>Chips 3D (3D V-Cache, AMD)</li>
+                    <li>Cœurs big.LITTLE (Intel Alder Lake)</li>
+                    <li>DDR5 (débits >50 Go/s)</li>
+                    <li>PCIe 5.0/6.0 (16-32 Go/s)</li>
+                    <li>Compute Express Link (CXL)</li>
+                </ul>
+
+                <div class="concept-key">
+                    <p><strong>Clé de maîtrise finale :</strong> Un expert matériel ne connaît pas seulement les noms des composants. Il comprend la <strong>hiérarchie des mémoires</strong>, les <strong>goulots d'étranglement</strong>, les <strong>signaux faibles de panne</strong>, et sait <strong>prioriser les upgrades</strong> (SSD d'abord, RAM ensuite, CPU rarement pour la bureautique).</p>
+                </div>
+            </section>
+        
+      <section class="panel">
+        <footer class="page-footer">
+            <p>Module Académique : Architecture Matérielle Fondamentale de l'Ordinateur</p>
+            <p>Reconstruction systémique exhaustive — Niveau Licence/Master — Diagnostic, optimisation et maîtrise opérationnelle</p>
+            <p>© Format pédagogique HTML — Contenu figé et validé.</p>
+        </footer>
+      </section>
+    </main>
+  </div>
+</div>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const hamburger = document.getElementById('hamburger-btn');
+      const sidebar = document.getElementById('sidebar-shell');
+      const navLinks = document.querySelectorAll('.nav a');
+      const sections = document.querySelectorAll('.module-section');
+
+      if (hamburger) {
+        hamburger.addEventListener('click', function () {
+          sidebar.dataset.collapsed = sidebar.dataset.collapsed === 'true' ? 'false' : 'true';
+        });
+      }
+
+      function setActiveSection() {
+        let current = '';
+        sections.forEach(section => {
+          const top = section.offsetTop - 140;
+          const height = section.offsetHeight;
+          if (window.scrollY >= top && window.scrollY < top + height) {
+            current = section.getAttribute('id');
+          }
+        });
+
+        navLinks.forEach(link => {
+          link.classList.remove('active', 'active-section');
+          if (link.getAttribute('href') === '#' + current) {
+            link.classList.add('active', 'active-section');
+          }
+        });
+      }
+
+      setActiveSection();
+      window.addEventListener('scroll', setActiveSection);
+
+      if (window.mermaid) {
+        document.querySelectorAll('.mermaid').forEach(el => el.removeAttribute('data-processed'));
+        window.mermaid.run({ querySelector: '.mermaid' });
+      }
+
+      document.querySelectorAll('.mermaid-diagram').forEach(diagram => {
+        const target = diagram.querySelector('.mermaid');
+        if (!target || diagram.querySelector('.mermaid-toolbar')) return;
+
+        target.classList.add('mermaid-stage');
+        let scale = 1;
+
+        const toolbar = document.createElement('div');
+        toolbar.className = 'mermaid-toolbar';
+        toolbar.innerHTML = '<button type="button" class="mermaid-btn" data-action="out">-</button><button type="button" class="mermaid-btn" data-action="reset">100%</button><button type="button" class="mermaid-btn" data-action="in">+</button>';
+        diagram.insertBefore(toolbar, target);
+
+        function renderScale() {
+          target.style.transform = 'scale(' + scale + ')';
+        }
+
+        toolbar.addEventListener('click', function (event) {
+          const button = event.target.closest('.mermaid-btn');
+          if (!button) return;
+          const action = button.getAttribute('data-action');
+          if (action === 'in') scale = Math.min(scale + 0.1, 2.5);
+          if (action === 'out') scale = Math.max(scale - 0.1, 0.6);
+          if (action === 'reset') scale = 1;
+          renderScale();
+        });
+      });
+    });
+  </script>
+</body>
+</html>
