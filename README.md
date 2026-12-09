@@ -1,3 +1,5 @@
+![Architecture matérielle de l'ordinateur](https://repository-images.githubusercontent.com/1207845635/1a7a089a-4f5d-4615-8f01-abea75a89513)
+
 # Architecture matérielle de l'ordinateur
 
 Ce qui se passe physiquement dans une machine, du cycle d'instruction au stockage.
