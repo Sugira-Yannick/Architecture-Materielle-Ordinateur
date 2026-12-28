@@ -7,7 +7,7 @@ Ce qui se passe physiquement dans une machine, du cycle d'instruction au stockag
 **Lire le cours :** https://sugira-yannick.github.io/Architecture-Materielle-Ordinateur/
 
 **Anatomy interactive :** https://sugira-yannick.github.io/Architecture-Materielle-Ordinateur/Materiel_OS_Anatomy.html
-37 mécanismes en 8 zones, du processeur au noyau et aux systèmes de fichiers de Linux, Windows et macOS : trajets simulés et captures reconstituées. La page couvre aussi le cours [Systèmes d'exploitation](https://sugira-yannick.github.io/Systeme-Exploitation/).
+45 mécanismes en 8 zones, du processeur aux services, aux systèmes de fichiers et aux protections de Linux, Windows et macOS : trajets simulés et captures reconstituées. La page couvre aussi le cours [Systèmes d'exploitation](https://sugira-yannick.github.io/Systeme-Exploitation/).
 
 ## Au programme
 
