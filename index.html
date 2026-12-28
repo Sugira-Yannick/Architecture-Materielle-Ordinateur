@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Module Académique : Architecture Matérielle Fondamentale de l'Ordinateur</title>
+  <title>Architecture matérielle de l'ordinateur — Cours</title>
   <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
   <script>mermaid.initialize({startOnLoad:false, theme:'neutral', securityLevel:'loose', flowchart:{htmlLabels:true}});</script>
   <style>
@@ -396,11 +396,11 @@ code,pre,kbd,samp{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace!i
 <body>
 <div class="page">
   <section class="hero">
-    <p class="eyebrow">Module Académique — Niveau Licence/Master</p>
-    <h1>Architecture Matérielle Fondamentale de l'Ordinateur</h1>
-    <p class="hero-copy">Reconstruction académique exhaustive à partir d'un corpus documentaire — Maîtrise des composants, bus, mémoires et périphériques pour un diagnostic et une optimisation experts.</p>
+    <p class="eyebrow">Cours — Niveau Licence/Master</p>
+    <h1>Architecture matérielle de l'ordinateur</h1>
+    <p class="hero-copy">Ce qui se passe dans une machine, du cycle d'instruction au stockage : composants, bus, mémoires et périphériques, avec les calculs et la méthode pour trouver une panne.</p>
     <div class="hero-grid">
-      <div class="hero-card"><strong>Analogie</strong><span>La Métropole Industrielle : modèle systémique</span></div>
+      <div class="hero-card"><strong>Analogie</strong><span>La métropole industrielle</span></div>
       <div class="hero-card"><strong>Architecture</strong><span>CPU, RAM, ROM, cache, disques, bus</span></div>
       <div class="hero-card"><strong>Périphériques</strong><span>Entrée, sortie, communication, stockage</span></div>
       <div class="hero-card"><strong>Maîtrise</strong><span>Diagnostic, upgrade, calculs de capacité/débit</span></div>
@@ -422,12 +422,12 @@ code,pre,kbd,samp{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace!i
           <ul class="nav-menu" id="main-menu">
                 <li><a href="#analogie" class="active">Analogie</a></li>
                 <li><a href="#modele-mental">Vue d'ensemble</a></li>
-                <li><a href="#architecture">1. Architecture Conceptuelle</a></li>
+                <li><a href="#architecture">1. Architecture</a></li>
                 <li><a href="#mecanismes">2. Fonctionnement interne</a></li>
                 <li><a href="#composants">3. Composants, Standards & Outils</a></li>
                 <li><a href="#illusions">4. Illusions & Pièges</a></li>
-                <li><a href="#raisonnement">5. Raisonnement Expert</a></li>
-                <li><a href="#synthese">6. Synthèse Long Terme</a></li>
+                <li><a href="#raisonnement">5. Démarche de l'expert</a></li>
+                <li><a href="#synthese">6. Synthèse à retenir</a></li>
                 <li><a href="#extension">7. Pour aller plus loin</a></li>
           </ul>
           <div style="height:12px;"></div>
@@ -443,7 +443,7 @@ code,pre,kbd,samp{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace!i
                         <li><a href="#mecanisme-disque">Stockage magnétique (disque dur)</a></li>
                     </ul>
                 </li>
-                <li><a href="#composants">3. Composants, Standards & Outils (exhaustif)</a></li>
+                <li><a href="#composants">3. Composants, Standards & Outils</a></li>
                 <li><a href="#illusions">4. Idées reçues et pièges</a></li>
                 <li><a href="#raisonnement">5. Démarche de l'expert</a></li>
                 <li><a href="#synthese">6. Synthèse à retenir</a></li>
@@ -453,7 +453,7 @@ code,pre,kbd,samp{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace!i
       </section>
       <section class="panel">
         <h2 class="side-title">Principe du module</h2>
-        <p class="note">Reconstruction systémique intégrale. Aucune source externe n'est citée. Le contenu est une synthèse académique autonome de niveau licence/master, transformant le corpus en un système conceptuel cohérent, profond et opérationnel sur l'architecture matérielle.</p>
+        <p class="note">Chaque partie suit le même fil : situer le sujet, comprendre le mécanisme, connaître les repères techniques, puis s'en servir pour diagnostiquer. Les ordres de grandeur en cycles varient d'un processeur à l'autre.</p>
       </section>
     </aside>
 
@@ -462,13 +462,13 @@ code,pre,kbd,samp{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace!i
             <!-- SECTION 0 : ANALOGIE -->
             <section id="analogie" class="module-section">
                 <div class="section-header">
-                    <span class="section-tag">Fondation Cognitive</span>
+                    <span class="section-tag">Pour situer</span>
                     <h2>ANALOGIE : LA MÉTROPOLE INDUSTRIELLE</h2>
                 </div>
                 <p>Imaginez une <strong>métropole industrielle ultra-moderne</strong> (l'ordinateur). Cette ville produit, transforme, stocke et échange des informations (les données) à une vitesse fulgurante. L'<strong>Unité Centrale</strong> est l'équivalent du <strong>complexe industriel et administratif central</strong> de la ville.</p>
                 
                 <div class="analogy-box">
-                    <p><strong>Mapping explicite complet :</strong></p>
+                    <p><strong>Correspondances :</strong></p>
                     <p>🏭 <strong>La centrale électrique de la ville</strong> → Le <strong>bloc d'alimentation</strong> (alimentation stable et continue)</p>
                     <p>🌬️ <strong>Le système de ventilation et climatisation</strong> → Le <strong>ventilateur</strong> (refroidissement)</p>
                     <p>🛣️ <strong>Le réseau routier principal, les ponts, les tunnels</strong> → La <strong>carte mère</strong> (circuit imprimé principal)</p>
@@ -495,12 +495,12 @@ code,pre,kbd,samp{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace!i
                     <p>🔦 <strong>Le pointeur laser du présentateur</strong> → La <strong>souris</strong> (pointage/sélection)</p>
                 </div>
 
-                <p><strong>Interaction clé :</strong> Le <strong>maire (CPU)</strong> ne peut pas tout savoir ni tout stocker. Il travaille avec des notes rapides (cache). Quand il a besoin d'un dossier, il l'envoie chercher par un coursier (bus) depuis les archives (RAM). Si le dossier n'est pas aux archives, il faut aller le chercher dans les entrepôts lointains (disque dur). Le chipset est le <strong>directeur du trafic</strong> qui organise tous ces échanges sans embouteillage.</p>
+                <p><strong>Interaction clé :</strong> Le <strong>maire (CPU)</strong> ne peut pas tout savoir ni tout stocker. Il travaille avec des notes rapides (cache). Quand il a besoin d'un dossier, il l'envoie chercher par un coursier (bus) sur les quais (RAM). Si le dossier n'y est pas, il faut aller le chercher dans les entrepôts lointains (disque dur). Le chipset est le <strong>directeur du trafic</strong> qui organise tous ces échanges sans embouteillage.</p>
 
                 <p><strong>Panne analogique → Panne réelle :</strong><br>
                 - Coupure de courant à la centrale → Plus d'alimentation → ordinateur éteint.<br>
                 - Embouteillage sur le périphérique → Goulot d'étranglement sur le bus.<br>
-                - Incendie aux archives → Perte des données (disque dur HS).<br>
+                - Incendie dans les entrepôts lointains → Perte des données (disque dur HS).<br>
                 - Bureau du maire trop petit → Cache trop petit → ralentissement.<br>
                 - Quais de déchargement saturés → RAM saturée → swap sur disque (lent).</p>
             </section>
@@ -508,7 +508,7 @@ code,pre,kbd,samp{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace!i
             <!-- SECTION 0bis : MODÈLE MENTAL -->
             <section id="modele-mental" class="module-section">
                 <div class="section-header">
-                    <span class="section-tag">Schéma Directeur</span>
+                    <span class="section-tag">Le tableau d'ensemble</span>
                     <h2>VUE D'ENSEMBLE</h2>
                 </div>
                 <p>L'ordinateur est un <strong>système hiérarchique de traitement et de stockage</strong> où chaque composant a un rôle précis dans un équilibre entre <strong>rapidité</strong>, <strong>capacité</strong> et <strong>persistance</strong>. La loi fondamentale : <strong>plus on s'éloigne du CPU, plus le stockage est grand, mais plus il est lent et permanent.</strong></p>
@@ -516,11 +516,11 @@ code,pre,kbd,samp{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace!i
                 <h3>Hiérarchie des mémoires (du plus rapide au plus lent, du plus petit au plus grand)</h3>
                 <ol>
                     <li><strong>Registres du CPU</strong> : quelques centaines d'octets, 1 cycle.</li>
-                    <li><strong>Cache interne (L1)</strong> : quelques dizaines de Ko, 2-3 cycles.</li>
-                    <li><strong>Cache externe (L2/L3)</strong> : quelques Mo, 10-20 cycles.</li>
-                    <li><strong>Mémoire vive (RAM)</strong> : quelques Go, 50-100 cycles.</li>
+                    <li><strong>Cache L1</strong> : quelques dizaines de Ko, 2 à 5 cycles.</li>
+                    <li><strong>Caches L2 et L3</strong> : de quelques centaines de Ko à plusieurs Mo, à partir de 10-20 cycles. Externes autrefois, intégrés au CPU aujourd'hui.</li>
+                    <li><strong>Mémoire vive (RAM)</strong> : quelques Go, 50 à 100 cycles, souvent plus de 200 sur un CPU récent.</li>
                     <li><strong>Cache disque (matérielle ou logicielle)</strong> : tampon.</li>
-                    <li><strong>Mémoire de masse (disque dur, SSD)</strong> : centaines de Go à To, millions de cycles.</li>
+                    <li><strong>Mémoire de masse (disque dur, SSD)</strong> : centaines de Go à To, centaines de milliers de cycles (SSD) à dizaines de millions (disque dur).</li>
                 </ol>
 
                 <h3>Flot typique d'une donnée</h3>
@@ -537,8 +537,8 @@ code,pre,kbd,samp{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace!i
                 <div class="mermaid-diagram">
                     <div class="mermaid">
 graph TD
-    A[CPU - Cerveau] --> B[Cache interne L1]
-    B --> C[Cache externe L2/L3]
+    A[CPU - Cerveau] --> B[Cache L1]
+    B --> C[Caches L2 et L3]
     C --> D[RAM - Mémoire vive]
     D --> E[Cache disque]
     E --> F[Disque dur - Stockage permanent]
@@ -593,7 +593,7 @@ graph TD
                     <li><strong>Utilisateur</strong> : interaction via clavier, souris, écran.</li>
                 </ul>
 
-                <h3>Principes philosophiques directeurs</h3>
+                <h3>Principes directeurs</h3>
                 <ul>
                     <li><strong>Hiérarchie de la mémoire</strong> : plus rapide = plus petit = plus cher = plus proche du CPU.</li>
                     <li><strong>Volatilité vs persistance</strong> : la RAM perd les données à l'extinction ; le disque dur les conserve.</li>
@@ -606,7 +606,7 @@ graph TD
             <!-- SECTION 2 : MÉCANISMES INTERNES -->
             <section id="mecanismes" class="module-section">
                 <div class="section-header">
-                    <span class="section-tag">Machinerie Interne</span>
+                    <span class="section-tag">Mécanismes</span>
                     <h2>2. FONCTIONNEMENT INTERNE</h2>
                 </div>
 
@@ -618,7 +618,7 @@ graph TD
                     <li><strong>Execute (exécution)</strong> : Le séquenceur, cadencé par l'horloge, envoie les signaux aux différentes unités (UAL, registres, bus). L'UAL (Unité Arithmétique et Logique) effectue l'opération (addition, comparaison, etc.).</li>
                     <li><strong>Writeback (réécriture)</strong> : Le résultat est écrit dans un registre ou renvoyé en RAM.</li>
                 </ol>
-                <p><strong>Conditions de validité :</strong> L'horloge doit fournir un signal stable et continu. La mémoire doit être accessible (pas de page fault). Les bus ne doivent pas être saturés.</p>
+                <p><strong>Conditions de validité :</strong> L'horloge doit fournir un signal stable et continu. La page demandée doit être en RAM ; sinon, un page fault suspend l'instruction, qui sera rejouée. Les bus ne doivent pas être saturés.</p>
                 <p><strong>Limites et cas frontières :</strong> Pipeline, cache miss.</p>
 
                 <div class="mermaid-diagram">
@@ -639,10 +639,10 @@ graph LR
                 <p><strong>Fonctionnement nominal :</strong></p>
                 <ol>
                     <li>Le CPU demande une donnée à l'adresse X.</li>
-                    <li><strong>Cache interne (L1)</strong> : vérifie si la donnée est présente. Si oui → <strong>cache hit</strong> → donnée fournie en 2-3 cycles.</li>
-                    <li>Si <strong>cache miss</strong> : le CPU interroge le <strong>cache externe (L2/L3)</strong>. Si hit → donnée fournie en 10-20 cycles, et la donnée est copiée dans L1.</li>
-                    <li>Si encore miss : le CPU interroge la <strong>RAM</strong>. Si hit → donnée fournie en 50-100 cycles, et copiée dans L2 puis L1.</li>
-                    <li>Si <strong>page fault</strong> : la donnée n'est pas en RAM, elle est sur le disque dur (swap). Le CPU est bloqué pendant des millions de cycles.</li>
+                    <li><strong>Cache L1</strong> : vérifie si la donnée est présente. Si oui → <strong>cache hit</strong> → donnée fournie en 2 à 5 cycles.</li>
+                    <li>Si <strong>cache miss</strong> : le CPU interroge les <strong>caches L2 puis L3</strong>. Si hit → donnée fournie à partir de 10-20 cycles, et la donnée est copiée dans L1.</li>
+                    <li>Si encore miss : le CPU interroge la <strong>RAM</strong>. Si hit → donnée fournie en 50 à 100 cycles ou plus, et copiée dans L2 puis L1.</li>
+                    <li>Si <strong>page fault</strong> : la donnée n'est pas en RAM, elle est sur le disque dur (swap). Le noyau suspend le processus, charge la page et donne le CPU à un autre processus. L'attente dure des millions de cycles sur un disque dur.</li>
                 </ol>
                 <p><strong>Cache disque :</strong> matérielle (sur le contrôleur) ou logicielle (partie de la RAM).</p>
                 <p><strong>Principes de localité :</strong> temporelle (donnée réutilisée bientôt) et spatiale (données voisines utilisées bientôt).</p>
@@ -662,25 +662,25 @@ graph LR
                     <li><strong>Têtes de lecture/écriture</strong> : flottent à quelques nanomètres. Chaque plateau a deux têtes.</li>
                     <li><strong>Pistes</strong> : cercles concentriques sur chaque face.</li>
                     <li><strong>Cylindre</strong> : ensemble des pistes de même rayon sur tous les plateaux.</li>
-                    <li><strong>Secteurs</strong> : découpage des pistes (taille standard : 512 octets). Unité élémentaire de stockage.</li>
+                    <li><strong>Secteurs</strong> : découpage des pistes (512 octets, ou 4 096 octets sur les disques récents). Unité élémentaire de stockage.</li>
                 </ul>
                 <p><strong>Temps d'accès</strong> = temps de recherche (positionnement) + temps de latence (attente rotation) + temps de transfert.</p>
                 <p><strong>Calcul de capacité :</strong> Capacité = nombre de têtes × nombre de cylindres × nombre de secteurs × 512 octets.</p>
             </section>
 
-            <!-- SECTION 3 : COMPOSANTS, STANDARDS, OUTILS (EXHAUSTIF) -->
+            <!-- SECTION 3 : COMPOSANTS, STANDARDS, OUTILS -->
             <section id="composants" class="module-section">
                 <div class="section-header">
-                    <span class="section-tag">Exhaustivité Technique</span>
-                    <h2>3. COMPOSANTS, STANDARDS & OUTILS — L'EXHAUSTIVITÉ TECHNIQUE</h2>
+                    <span class="section-tag">Référence</span>
+                    <h2>3. COMPOSANTS, STANDARDS & OUTILS</h2>
                 </div>
 
                 <h3>Unité centrale</h3>
                 <table>
                     <thead><tr><th>Composant</th><th>Rôle</th><th>Détails techniques</th></tr></thead>
                     <tbody>
-                        <tr><td>Bloc d'alimentation</td><td>Fournit du courant stable et continu</td><td>Convertit 220V AC en 12V,5V,3.3V DC. Puissance en Watts.</td></tr>
-                        <tr><td>Ventilateur</td><td>Refroidit les composants chauds</td><td>Flux d'air. Silence = ventilation insuffisante possible.</td></tr>
+                        <tr><td>Bloc d'alimentation</td><td>Fournit du courant stable et continu</td><td>Convertit le 230V AC du secteur en 12V,5V,3.3V DC. Puissance en Watts.</td></tr>
+                        <tr><td>Ventilateur</td><td>Refroidit les composants chauds</td><td>Flux d'air. Un ventilateur arrêté sous charge doit alerter.</td></tr>
                         <tr><td>Carte mère</td><td>Circuit imprimé principal</td><td>Format (ATX, micro-ATX). Connecteurs CPU, RAM, PCI, SATA.</td></tr>
                         <tr><td>Microprocesseur (CPU)</td><td>Cerveau, exécute les instructions</td><td>Voir tableau évolution Intel.</td></tr>
                         <tr><td>Horloge système</td><td>Cadence tous les composants</td><td>Fréquence en GHz.</td></tr>
@@ -708,8 +708,8 @@ graph LR
                         <tr><td>1999</td><td>Pentium III</td><td>450 MHz</td><td>32 bits / 64 bits</td><td>510</td></tr>
                         <tr><td>2000</td><td>Pentium 4</td><td>1,5 GHz</td><td>32 bits / 64 bits</td><td>1 700</td></tr>
                         <tr><td>2004</td><td>Pentium 4</td><td>3,6 GHz</td><td>32 bits / 64 bits</td><td>9 000</td></tr>
-                        <tr><td>2010</td><td>Core 2 Duo</td><td>2,93 GHz</td><td>64 bits / 64 bits</td><td>—</td></tr>
-                        <tr><td>2010+</td><td>Core i3, i5, i7</td><td>variable</td><td>64 bits / 64 bits</td><td>—</td></tr>
+                        <tr><td>2006</td><td>Core 2 Duo</td><td>1,86 à 2,66 GHz</td><td>64 bits / 64 bits</td><td>—</td></tr>
+                        <tr><td>2008-2010</td><td>Core i7, puis i5 et i3</td><td>variable</td><td>64 bits / 64 bits</td><td>—</td></tr>
                     </tbody>
                 </table>
 
@@ -724,7 +724,7 @@ graph LR
                         <tr><td>AGP</td><td>32 bits</td><td>66 MHz</td><td>500 Mo/s (2X) à 2 Go/s (8X)</td><td>Carte graphique (remplacé)</td></tr>
                         <tr><td>USB 1.1</td><td>série</td><td>—</td><td>1,5 Mo/s</td><td>Périphériques lents</td></tr>
                         <tr><td>USB 2.0</td><td>série</td><td>—</td><td>60 Mo/s</td><td>Périphériques standards</td></tr>
-                        <tr><td>PCI Express (x1 à x16)</td><td>série multivoies</td><td>variable</td><td>250 Mo/s à 4 Go/s</td><td>Standard actuel</td></tr>
+                        <tr><td>PCI Express (x1 à x16)</td><td>série multivoies</td><td>variable</td><td>PCIe 1.0 : 250 Mo/s (x1) à 4 Go/s (x16)<br>PCIe 5.0 : 4 Go/s (x1) à 64 Go/s (x16)</td><td>Standard actuel</td></tr>
                     </tbody>
                 </table>
 
@@ -760,7 +760,7 @@ graph LR
             <!-- SECTION 4 : ILLUSIONS ET PIÈGES -->
             <section id="illusions" class="module-section">
                 <div class="section-header">
-                    <span class="section-tag">Sagesse Négative</span>
+                    <span class="section-tag">À éviter</span>
                     <h2>4. IDÉES REÇUES ET PIÈGES</h2>
                 </div>
 
@@ -782,7 +782,7 @@ graph LR
             <!-- SECTION 5 : RAISONNEMENT EXPERT -->
             <section id="raisonnement" class="module-section">
                 <div class="section-header">
-                    <span class="section-tag">Pensée Systémique</span>
+                    <span class="section-tag">Méthode</span>
                     <h2>5. DÉMARCHE DE L'EXPERT</h2>
                 </div>
 
@@ -814,7 +814,7 @@ graph LR
                 <p>PC 2012, lent. Priorité : SSD (240 Go, ~40€) → gain énorme (démarrage, ouverture logiciels). Puis RAM (4→8 Go, ~30€). CPU reste.</p>
 
                 <h3>Exercices résolus</h3>
-                <p><strong>Exercice 1 :</strong> Machine de Karim panne OS → récupérer données ? Oui, connecter disque dur en mode Slave sur une autre machine.<br>
+                <p><strong>Exercice 1 :</strong> Machine de Karim panne OS → récupérer données ? Oui, connecter le disque dur comme second disque sur une autre machine (réglage Slave en IDE, simple branchement en SATA, ou boîtier USB).<br>
                 <strong>Exercice 2 :</strong> Ajouter RAM → acheter barrettes compatibles, insérer dans connecteurs libres.<br>
                 <strong>Exercice 3 :</strong> Touches @ # | ~ → AltGr + 0, AltGr + 3, AltGr + 6, AltGr + 2 (AZERTY).</p>
             </section>
@@ -822,7 +822,7 @@ graph LR
             <!-- SECTION 6 : SYNTHÈSE LONG TERME -->
             <section id="synthese" class="module-section">
                 <div class="section-header">
-                    <span class="section-tag">Code Mental</span>
+                    <span class="section-tag">Mémo</span>
                     <h2>6. SYNTHÈSE À RETENIR</h2>
                 </div>
 
@@ -842,7 +842,7 @@ graph LR
                 <p><strong>Avant de brancher un périphérique :</strong> vérifier port USB (version), Hot Plug & Play.</p>
 
                 <h3>Retour à l'analogie</h3>
-                <div class="analogy-box">Métropole industrielle : le maire (CPU) travaille avec notes rapides (cache). Si pas trouvé, coursier à la bibliothèque (RAM). Si pas à la bibliothèque, entrepôt lointain (disque dur). Chipset = directeur du trafic. Alimentation = centrale électrique. Ventilateur = climatisation.</div>
+                <div class="analogy-box">Métropole industrielle : le maire (CPU) travaille avec notes rapides (cache). Si pas trouvé, coursier sur les quais (RAM). Si pas sur les quais, entrepôt lointain (disque dur). Chipset = directeur du trafic. Alimentation = centrale électrique. Ventilateur = climatisation.</div>
 
                 <h3>Carte heuristique</h3>
                 <pre>
@@ -857,17 +857,17 @@ ARCHITECTURE MATÉRIELLE
                 </pre>
             </section>
 
-            <!-- SECTION 7 : EXTENSION 500%+ -->
+            <!-- SECTION 7 : POUR ALLER PLUS LOIN -->
             <section id="extension" class="module-section">
                 <div class="section-header">
-                    <span class="section-tag">Au-delà du Corpus</span>
+                    <span class="section-tag">Prolongements</span>
                     <h2>7. POUR ALLER PLUS LOIN</h2>
                 </div>
 
                 <h3>Concepts adjacents indispensables</h3>
                 <ul>
                     <li><strong>SSD (Solid State Drive)</strong> : mémoire flash, sans pièces mécaniques, 10-50× plus rapide qu'un HDD.</li>
-                    <li><strong>NVMe</strong> : protocole pour SSD sur PCI Express, débits jusqu'à 7 Go/s.</li>
+                    <li><strong>NVMe</strong> : protocole pour SSD sur PCI Express, débits d'environ 7 à 8 Go/s en PCIe 4.0 et jusqu'à 14 Go/s en PCIe 5.0.</li>
                     <li><strong>DDR SDRAM</strong> : transfert sur les deux fronts d'horloge. DDR4/DDR5 actuelles.</li>
                     <li><strong>UEFI</strong> : successeur du BIOS, démarrage plus rapide, support disques >2 To, Secure Boot.</li>
                     <li><strong>Hyperthreading/SMT</strong> : un cœur physique exécute deux threads en parallèle.</li>
@@ -878,11 +878,11 @@ ARCHITECTURE MATÉRIELLE
 
                 <h3>Approfondissements théoriques</h3>
                 <p><strong>Architecture von Neumann vs Harvard :</strong> mémoire unique vs mémoires séparées instructions/données.</p>
-                <p><strong>Pipeline :</strong> découpage du cycle en étages (20-30). Risque : branchements conditionnels.</p>
+                <p><strong>Pipeline :</strong> découpage du cycle en étages : 20 puis 31 sur le Pentium 4, 12 à 19 sur les CPU récents. Risque : branchements conditionnels.</p>
                 <p><strong>Prédiction de branchement :</strong> le CPU devine. Si faux, pénalité.</p>
                 <p><strong>Calcul débit binaire :</strong> Débit = largeur bus × fréquence × facteur DDR (2). Ex: 64 bits, 100 MHz, DDR = 1,6 Go/s.</p>
 
-                <h3>Perspective vendor-neutral</h3>
+                <h3>Comparer les constructeurs</h3>
                 <ul>
                     <li><strong>Intel</strong> : Core i3/i5/i7/i9, performance monocœur, prix plus élevé.</li>
                     <li><strong>AMD</strong> : Ryzen, meilleur rapport perf/prix, plus de cœurs.</li>
@@ -892,22 +892,21 @@ ARCHITECTURE MATÉRIELLE
                 <h3>Évolution future</h3>
                 <ul>
                     <li>Chips 3D (3D V-Cache, AMD)</li>
-                    <li>Cœurs big.LITTLE (Intel Alder Lake)</li>
+                    <li>Cœurs hybrides, performants et économes (big.LITTLE chez ARM, Alder Lake chez Intel)</li>
                     <li>DDR5 (débits >50 Go/s)</li>
-                    <li>PCIe 5.0/6.0 (16-32 Go/s)</li>
+                    <li>PCIe 5.0 et 6.0 (environ 16 et 32 Go/s en x4, 64 et 128 Go/s en x16)</li>
                     <li>Compute Express Link (CXL)</li>
                 </ul>
 
                 <div class="concept-key">
-                    <p><strong>Clé de maîtrise finale :</strong> Un expert matériel ne connaît pas seulement les noms des composants. Il comprend la <strong>hiérarchie des mémoires</strong>, les <strong>goulots d'étranglement</strong>, les <strong>signaux faibles de panne</strong>, et sait <strong>prioriser les upgrades</strong> (SSD d'abord, RAM ensuite, CPU rarement pour la bureautique).</p>
+                    <p><strong>À retenir :</strong> Connaître les composants ne suffit pas. Il faut comprendre la <strong>hiérarchie des mémoires</strong>, les <strong>goulots d'étranglement</strong>, les <strong>signaux faibles de panne</strong>, et savoir <strong>dans quel ordre améliorer une machine</strong> (SSD d'abord, RAM ensuite, CPU rarement pour la bureautique).</p>
                 </div>
             </section>
         
       <section class="panel">
         <footer class="page-footer">
-            <p>Module Académique : Architecture Matérielle Fondamentale de l'Ordinateur</p>
-            <p>Reconstruction systémique exhaustive — Niveau Licence/Master — Diagnostic, optimisation et maîtrise opérationnelle</p>
-            <p>© Format pédagogique HTML — Contenu figé et validé.</p>
+            <p>Architecture matérielle de l'ordinateur — Cours, niveau Licence/Master</p>
+            <p>Yannick Sugira · Licence CC BY-NC-SA 4.0</p>
         </footer>
       </section>
     </main>
